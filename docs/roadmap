@@ -1,0 +1,36 @@
+# 🗺️ Nexus 项目作战地图 (Roadmap)
+
+本项目采用分层构建策略，从底层协议开始，逐步构建至企业级微服务架构。
+
+## 🟢 Phase 1: 协议层 - 智能合约 (The Protocol)
+> **目标**： 构建去中心化的资金托管核心，确保资金逻辑无懈可击。
+
+- [x] **1.1 环境初始化**： 配置 Hardhat + TypeScript 环境，引入 OpenZeppelin 安全库。(👈 我们现在就在这儿)
+- [ ] **1.2 核心合约开发**：
+  - `NexusCampaign.sol`: 单个众筹项目的逻辑（存款、退款、提现）。
+  - `NexusFactory.sol`: 工厂合约，用于生成成千上万个 Campaign。
+- [ ] **1.3 单元测试 (Unit Testing)**： 编写测试脚本覆盖 100% 的业务场景（成功、失败、边界条件）。
+- [ ] **1.4 本地部署**： 在 Hardhat Network 本地链上模拟部署。
+
+## 🟡 Phase 2: 交互层 - 前端 MVP (The DApp)
+> **目标**： 让用户能通过网页连接钱包，操作本地合约。
+
+- [ ] **2.1 脚手架搭建**： Next.js + Tailwind CSS。
+- [ ] **2.2 Web3 集成**： 配置 RainbowKit (钱包连接 UI) 和 Wagmi (链交互 Hooks)。
+- [ ] **2.3 联调**： 前端读取本地链数据，实现“发起众筹”和“捐款”按钮的真实功能。
+
+## 🔵 Phase 3: 数据层 - Go 语言后端 (The Backend)
+> **目标**： 解决区块链查询慢、无法搜索的痛点，构建企业级高性能 API。
+
+- [ ] **3.1 数据库设计**： 设计 MySQL 表结构 (`campaigns`, `transactions`)。
+- [ ] **3.2 Indexer (索引器) 开发**：
+  - 使用 Go 监听链上 `CampaignCreated`, `Pledged` 事件。
+  - 实现数据清洗与入库。
+- [ ] **3.3 API 服务开发**： 提供 RESTful 接口供前端调用（替代直接查链）。
+
+## 🟣 Phase 4: 扩展层 - 微服务与搜索 (The Scale)
+> **目标**： 引入高级功能，容器化部署，达到生产环境标准。
+
+- [ ] **4.1 搜索引擎**： 引入 Elasticsearch，同步 MySQL 数据，实现全文检索。
+- [ ] **4.2 容器化编排**： 编写 `docker-compose.yml`，一键启动所有服务（Go, MySQL, ES, Next.js）。
+- [ ] **4.3 监控与运维**： 接入 Prometheus/Grafana 监控服务健康状态。
